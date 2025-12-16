@@ -3,6 +3,14 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 
+/**
+ * Componente LoginPage de la aplicación
+ * Maneja los formularios de login y registro de usuarios.
+ * Permite alternar entre ambos formularios, validar entradas
+ * y navegar de vuelta a la página de inicio.
+ * @author HabitaMe
+ * @version 1.0
+ */
 @Component({
   selector: 'app-login-page',
   templateUrl: './login-page.component.html',
@@ -29,6 +37,10 @@ export class LoginPageComponent {
   /** Contraseña ingresada en el formulario de registro */
   regPassword = '';
 
+  /**
+   * Constructor que inyecta el Router
+   * @param router Router de Angular para navegación
+   */
   constructor(private readonly router: Router) {}
 
   /**
@@ -52,7 +64,7 @@ export class LoginPageComponent {
 
   /**
    * Valida el formulario de login.
-   * Muestra alert si algún campo está vacío.
+   * Muestra alerta si algún campo está vacío.
    */
   onLogin() {
     if (!this.loginUser || !this.loginPassword) {
@@ -65,7 +77,7 @@ export class LoginPageComponent {
 
   /**
    * Valida el formulario de registro.
-   * Muestra alert si algún campo está vacío.
+   * Muestra alerta si algún campo está vacío.
    */
   onSignup() {
     if (!this.regName || !this.regSurname || !this.regUser || !this.regPassword) {

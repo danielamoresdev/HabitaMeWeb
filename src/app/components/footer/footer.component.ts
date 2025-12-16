@@ -3,11 +3,19 @@ import { Component, HostListener } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
+/**
+ * Componente Footer de la aplicación
+ * Maneja la visibilidad y el comportamiento del pie de página,
+ * incluyendo scroll dinámico y ocultación en rutas específicas
+ * como la página de login
+ * @author HabitaMe
+ * @version 1.0
+ */
 @Component({
   selector: 'app-footer',
   imports: [CommonModule],
   templateUrl: './footer.component.html',
-  styleUrl: './footer.component.css',
+  styleUrls: ['./footer.component.css'],
 })
 export class FooterComponent {
   /** Indica si la página ha sido desplazada para cambiar estilos */

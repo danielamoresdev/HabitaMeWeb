@@ -1,59 +1,94 @@
-# HabitaMeWeb
+# HabitaMe
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.5.
+**HabitaMe** es una plataforma web diseñada para facilitar la búsqueda de habitaciones en alquiler de forma segura, rápida y confiable. Permite a los usuarios encontrar habitaciones verificadas, contactarse con los propietarios y gestionar reservas de manera online.
 
-## Development server
+---
 
-To start a local development server, run:
+## 📝 Descripción del Proyecto
+
+HabitaMe ofrece una experiencia clara y moderna para inquilinos y propietarios:
+
+- Visualiza habitaciones disponibles con fotos, ubicación, precio y características.
+- Filtra propiedades por ubicación, precio y otras características.
+- Gestiona reservas y contactos de forma sencilla.
+- Accede a información confiable y actualizada de cada propiedad.
+
+El proyecto está desarrollado con Angular, utilizando componentes para cada sección y páginas independientes como inicio, propiedades y contacto.
+
+---
+
+## 🚀 Tecnologías
+
+- **Frontend:** Angular 20+, TypeScript, HTML, SCSS.
+- **Gestión de rutas:** Angular Router.
+- **Binding y Formularios:** Two-way binding con `[(ngModel)]` y formularios reactivos.
+- **Estilos:** CSS modularizado por componentes.
+- **Gestión de estados locales:** Variables en componentes.
+- **Icons:** Material Icons y Font Awesome.
+
+---
+
+## 📂 Estructura del Proyecto
+```
+habitame/
+│
+├─ src/
+│ ├─ app/
+│ │ ├─ components/
+│ │ │ ├─ hero/
+│ │ │ ├─ about/
+│ │ │ ├─ como-funciona/
+│ │ │ ├─ ventajas/
+│ │ │ ├─ contacto/
+│ │ │ ├─ properties/
+│ │ │ └─ auth/
+│ │ ├─ pages/
+│ │ │ ├─ home/
+│ │ │ ├─ properties/
+│ │ │ └─ contacto/
+│ │ ├─ app.component.ts
+│ │ ├─ app.component.html
+│ │ └─ app.module.ts
+│ └─ assets/
+│ ├─ images/
+│ └─ styles/
+└─ README.md
+```
+
+---
+
+## ⚡ Instalación y Ejecución
+
+1. **Clonar el repositorio**
 
 ```bash
+git clone https://github.com/danielamoresdev/habitameweb.git
+cd habitame
+
+    Instalar dependencias
+
+npm install
+
+    Ejecutar la aplicación
+
 ng serve
+
+La aplicación estará disponible en http://localhost:4200
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+.
+🖥️ Uso del Proyecto
 
-## Code scaffolding
+    Página principal: Muestra secciones como Hero, Qué es HabitaMe, Cómo funciona, Ventajas y Contacto.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+    Propiedades: Página con listado de habitaciones en alquiler, filtrado y botón de ver detalles.
 
-```bash
-ng generate component component-name
-```
+    Detalle de propiedad: Muestra información detallada de cada habitación con imágenes y datos.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+    Autenticación: Login y registro de usuarios con formularios dinámicos.
 
-```bash
-ng generate --help
-```
+    Contacto: Formulario para enviar mensajes al equipo de soporte.
 
-## Building
+📌 Autor
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+HabitaMe – Plataforma de alquiler de habitaciones confiable.

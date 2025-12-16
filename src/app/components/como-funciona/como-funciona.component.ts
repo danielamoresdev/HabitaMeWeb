@@ -1,13 +1,24 @@
 import { Component, HostListener } from '@angular/core';
 
+/**
+ * Componente ComoFunciona de la aplicación
+ * Maneja la animación y visibilidad de las tarjetas en la sección "Cómo funciona"
+ * @author HabitaMe
+ * @version 1.0
+ */
 @Component({
   selector: 'app-como-funciona',
   templateUrl: './como-funciona.component.html',
   styleUrls: ['./como-funciona.component.css']
 })
 export class ComoFuncionaComponent {
+  // Indica la visibilidad de cada tarjeta
   isVisible: boolean[] = [false, false, false];
 
+  /**
+   * Escucha el evento de scroll de la ventana
+   * y activa la visibilidad de las tarjetas cuando se desplazan a la vista
+   */
   @HostListener('window:scroll', [])
   onScroll() {
     const cards = document.querySelectorAll('.step');

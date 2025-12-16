@@ -1,0 +1,529 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>habita-me-web documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">habita-me-web documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AboutComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/about/about.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Componente About de la aplicación
+Muestra información acerca de la aplicación</p>
+
+    </p>
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-about</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./about.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./about.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+
+/**
+ * Componente About de la aplicación
+ * Muestra información acerca de la aplicación
+ * @author HabitaMe
+ * @version 1.0
+ */
+@Component({
+  selector: &#x27;app-about&#x27;,
+  imports: [],
+  templateUrl: &#x27;./about.component.html&#x27;,
+  styleUrls: [&#x27;./about.component.css&#x27;],
+})
+export class AboutComponent {
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- Sección que explica qué es HabitaMe --&gt;
+&lt;section class&#x3D;&quot;que-es&quot; id&#x3D;&quot;que-es&quot;&gt;
+  &lt;div class&#x3D;&quot;container&quot;&gt;
+
+    &lt;!-- Bloque de texto con título y descripción --&gt;
+    &lt;div class&#x3D;&quot;text-block&quot;&gt;
+      &lt;!-- Título principal de la sección --&gt;
+      &lt;h2&gt;
+        ¿Qué es &lt;span&gt;HabitaMe&lt;/span&gt;?
+      &lt;/h2&gt;
+
+      &lt;!-- Texto destacado que resume la propuesta de valor --&gt;
+      &lt;p class&#x3D;&quot;big-text&quot;&gt;
+        La forma inteligente y segura de encontrar tu próxima habitación.
+      &lt;/p&gt;
+
+      &lt;!-- Descripción detallada de la plataforma --&gt;
+      &lt;p class&#x3D;&quot;description&quot;&gt;
+        HabitaMe es una plataforma diseñada para conectar a inquilinos con habitaciones
+        verificadas, seguras y adaptadas a sus necesidades.
+        Eliminamos el estrés de buscar alojamiento y te ofrecemos opciones reales, claras
+        y actualizadas en todo momento.
+      &lt;/p&gt;
+
+      &lt;!-- Información adicional sobre los beneficios para los usuarios --&gt;
+      &lt;p class&#x3D;&quot;description&quot;&gt;
+        Tanto si buscas un ambiente tranquilo, un espacio compartido o cercanía a tu lugar
+        de estudio o trabajo, HabitaMe te acompaña durante todo el proceso con transparencia
+        y confianza.
+      &lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Bloque de imagen representativa de la sección --&gt;
+    &lt;div class&#x3D;&quot;image-block&quot;&gt;
+      &lt;div class&#x3D;&quot;image-wrapper&quot;&gt;
+        &lt;!-- Imagen ilustrativa de qué es HabitaMe --&gt;
+        &lt;img
+          src&#x3D;&quot;https://images.unsplash.com/photo-1527030280862-64139fba04ca?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;1200&amp;q&#x3D;80&quot;
+          alt&#x3D;&quot;Qué es HabitaMe&quot;
+        /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./about.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.que-es {
+  width: 100%;
+  padding: 100px 20px;
+  background: white;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 1250px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* --- TEXTO --- */
+.text-block h2 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.text-block h2 span {
+  color: #1E90FF;
+}
+
+.big-text {
+  font-size: 1.4rem;
+  color: #1E90FF;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.description {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #444;
+  margin-bottom: 18px;
+}
+
+/* --- IMAGEN PROFESIONAL --- */
+.image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  transform: translateY(0);
+  transition: transform 0.5s ease;
+}
+
+.image-wrapper:hover {
+  transform: translateY(-6px);
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* suaviza bordes con un degradado muy elegante */
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0,0,0,1),
+    rgba(0,0,0,0.85),
+    rgba(0,0,0,0.65),
+    rgba(0,0,0,0.25)
+  );
+}
+
+/* --- ANIMACIONES SUAVES --- */
+.text-block {
+  animation: fadeInUp 1s ease forwards;
+}
+.image-wrapper {
+  animation: fadeIn 1.3s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px);}
+  to   { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1000px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .text-block h2 {
+    font-size: 2.4rem;
+  }
+
+  .image-wrapper {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .text-block h2 {
+    font-size: 2rem;
+  }
+
+  .big-text {
+    font-size: 1.2rem;
+  }
+
+  .description {
+    font-size: 1.05rem;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- Sección que explica qué es HabitaMe --><section class="que-es" id="que-es">  <div class="container">    <!-- Bloque de texto con título y descripción -->    <div class="text-block">      <!-- Título principal de la sección -->      <h2>        ¿Qué es <span>HabitaMe</span>?      </h2>      <!-- Texto destacado que resume la propuesta de valor -->      <p class="big-text">        La forma inteligente y segura de encontrar tu próxima habitación.      </p>      <!-- Descripción detallada de la plataforma -->      <p class="description">        HabitaMe es una plataforma diseñada para conectar a inquilinos con habitaciones        verificadas, seguras y adaptadas a sus necesidades.        Eliminamos el estrés de buscar alojamiento y te ofrecemos opciones reales, claras        y actualizadas en todo momento.      </p>      <!-- Información adicional sobre los beneficios para los usuarios -->      <p class="description">        Tanto si buscas un ambiente tranquilo, un espacio compartido o cercanía a tu lugar        de estudio o trabajo, HabitaMe te acompaña durante todo el proceso con transparencia        y confianza.      </p>    </div>    <!-- Bloque de imagen representativa de la sección -->    <div class="image-block">      <div class="image-wrapper">        <!-- Imagen ilustrativa de qué es HabitaMe -->        <img          src="https://images.unsplash.com/photo-1527030280862-64139fba04ca?auto=format&fit=crop&w=1200&q=80"          alt="Qué es HabitaMe"        />      </div>    </div>  </div></section></div>'
+    var COMPONENTS = [{'name': 'AboutComponent', 'selector': 'app-about'},{'name': 'App', 'selector': 'app-root'},{'name': 'ComoFuncionaComponent', 'selector': 'app-como-funciona'},{'name': 'ContactoComponent', 'selector': 'app-contacto'},{'name': 'ContactoPageComponent', 'selector': 'app-contacto-page'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HeroComponent', 'selector': 'app-hero'},{'name': 'HomePageComponent', 'selector': 'app-home-page'},{'name': 'LoginPageComponent', 'selector': 'app-login-page'},{'name': 'NavbarComponent', 'selector': 'app-navbar'},{'name': 'PropertiesPageComponent', 'selector': 'app-properties-page'},{'name': 'PropertyDetailComponent', 'selector': 'app-property-detail'},{'name': 'VentajasComponent', 'selector': 'app-ventajas'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AboutComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AboutComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

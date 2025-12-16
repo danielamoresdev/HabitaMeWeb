@@ -1,28 +1,46 @@
+<!-- Sección que explica cómo funciona HabitaMe -->
 <section class="como-funciona" id="como-funciona">
   <div class="content">
+
+    <!-- Título principal de la sección -->
     <h2>¿Cómo funciona HabitaMe?</h2>
+
+    <!-- Subtítulo que resume el proceso -->
     <p class="subtitle">Un proceso claro, moderno y pensado para ti.</p>
 
+    <!-- Bloque de pasos del proceso -->
     <div class="steps">
 
-      <div class="step" 
+      <!-- Paso 1: Buscar vivienda -->
+      <div class="step"
            [class.visible]="isVisible[0]">
+        <!-- Icono representativo del paso -->
         <span class="material-icons-round icon">search</span>
+        <!-- Título del paso -->
         <h3>1. Busca tu vivienda</h3>
+        <!-- Descripción del paso -->
         <p>Filtra entre miles de opciones según ubicación, precio y características.</p>
       </div>
 
+      <!-- Paso 2: Contactar o reservar -->
       <div class="step"
            [class.visible]="isVisible[1]">
+        <!-- Icono representativo del paso -->
         <span class="material-icons-round icon">contact_page</span>
+        <!-- Título del paso -->
         <h3>2. Contacta o reserva</h3>
+        <!-- Descripción del paso -->
         <p>Programa una visita desde la plataforma o habla con el propietario.</p>
       </div>
 
+      <!-- Paso 3: Estrenar nuevo hogar -->
       <div class="step"
            [class.visible]="isVisible[2]">
+        <!-- Icono representativo del paso -->
         <span class="material-icons-round icon">home</span>
+        <!-- Título del paso -->
         <h3>3. Estrena tu nuevo hogar</h3>
+        <!-- Descripción del paso -->
         <p>Completa la gestión online y recibe la documentación de forma segura.</p>
       </div>
 

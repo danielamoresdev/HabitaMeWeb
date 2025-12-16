@@ -2,9 +2,11 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 /**
- * Componente de la página de contacto.
+ * Componente ContactoPage de la aplicación
  * Permite al usuario enviar un formulario con nombre, email y mensaje.
- * Realiza validaciones básicas antes de permitir el envío.
+ * Realiza validaciones básicas antes de permitir el envío del formulario.
+ * @author HabitaMe
+ * @version 1.0
  */
 @Component({
   selector: 'app-contacto-page',
