@@ -1,21 +1,36 @@
+<!-- Página de habitaciones en alquiler de HabitaMe -->
 <div class="properties-page">
+
+  <!-- Título principal de la página -->
   <h2 class="page-title">Habitaciones en alquiler</h2>
 
+  <!-- Contenedor de tarjetas de propiedades -->
   <div class="properties-grid">
+    <!-- Cada tarjeta representa una propiedad y se renderiza con *ngFor -->
     <div class="property-card" *ngFor="let prop of properties">
+
+      <!-- Contenedor de la imagen de la propiedad -->
       <div class="image-container">
         <img [src]="prop.image" [alt]="prop.title">
       </div>
+
+      <!-- Contenedor de información de la propiedad -->
       <div class="property-info">
+        <!-- Título de la propiedad -->
         <h3>{{ prop.title }}</h3>
+        <!-- Ubicación de la propiedad -->
         <p class="location">{{ prop.location }}</p>
+        <!-- Detalles de habitaciones y baños -->
         <p class="details">
           {{ prop.bedrooms }} habitación{{ prop.bedrooms > 1 ? 'es' : '' }} ·
           {{ prop.bathrooms }} baño{{ prop.bathrooms > 1 ? 's' : '' }}
         </p>
+        <!-- Precio de la propiedad -->
         <p class="price">{{ prop.price | currency:'EUR':'symbol' }}</p>
+        <!-- Botón para ver detalles de la propiedad -->
         <button (click)="verDetalles(prop.id)" class="btn-details">Ver detalles</button>
       </div>
+
     </div>
   </div>
 </div>

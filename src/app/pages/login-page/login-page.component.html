@@ -1,48 +1,61 @@
+<!-- Contenedor principal de autenticación de HabitaMe -->
 <div class="auth-wrapper">
   <div class="auth-card">
 
+    <!-- Título que cambia según el modo (Login o Signup) -->
     <h2 class="title">{{ isSignup ? 'Crear cuenta' : 'Iniciar sesión' }}</h2>
+
+    <!-- Subtítulo que explica el propósito del formulario -->
     <p class="subtitle">{{ isSignup ? 'Únete a HabitaMe en segundos' : 'Bienvenido de nuevo' }}</p>
 
+    <!-- Botón para alternar entre login y signup -->
     <button class="switch" (click)="toggleForm()">
       {{ isSignup ? '← Ya tengo cuenta' : 'Crear una cuenta →' }}
     </button>
 
-    <!-- LOGIN -->
+    <!-- FORMULARIO DE LOGIN -->
     <form *ngIf="!isSignup" class="form fade">
+      <!-- Campo de usuario -->
       <div class="input-group">
         <label for="loginUser">Usuario</label>
         <input id="loginUser" type="text" [(ngModel)]="loginUser" name="loginUser">
       </div>
+      <!-- Campo de contraseña -->
       <div class="input-group">
         <label for="loginPassword">Contraseña</label>
         <input id="loginPassword" type="password" [(ngModel)]="loginPassword" name="loginPassword">
       </div>
+      <!-- Botón para iniciar sesión -->
       <button type="button" class="main-btn" (click)="onLogin()">Entrar</button>
     </form>
 
-    <!-- SIGNUP -->
+    <!-- FORMULARIO DE REGISTRO -->
     <form *ngIf="isSignup" class="form fade">
+      <!-- Campo de nombre -->
       <div class="input-group">
         <label for="regName">Nombre</label>
         <input id="regName" type="text" [(ngModel)]="regName" name="regName">
       </div>
+      <!-- Campo de apellido -->
       <div class="input-group">
         <label for="regSurname">Apellido</label>
         <input id="regSurname" type="text" [(ngModel)]="regSurname" name="regSurname">
       </div>
+      <!-- Campo de usuario -->
       <div class="input-group">
         <label for="regUser">Usuario</label>
         <input id="regUser" type="text" [(ngModel)]="regUser" name="regUser">
       </div>
+      <!-- Campo de contraseña -->
       <div class="input-group">
         <label for="regPassword">Contraseña</label>
         <input id="regPassword" type="password" [(ngModel)]="regPassword" name="regPassword">
       </div>
+      <!-- Botón para registrarse -->
       <button type="button" class="main-btn" (click)="onSignup()">Registrarse</button>
     </form>
 
-    <!-- Botón volver al inicio -->
+    <!-- Botón para volver a la página de inicio -->
     <button class="back-btn" (click)="volverInicio()">← Volver al inicio</button>
 
   </div>

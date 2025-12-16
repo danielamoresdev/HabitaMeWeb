@@ -1,9 +1,11 @@
 import { Component, HostListener } from '@angular/core';
 
 /**
- * Componente que muestra las ventajas en forma de tarjetas (cards).
- * Cada tarjeta se hace visible mediante una animación cuando entra en el viewport
- * al hacer scroll.
+ * Componente Ventajas de la aplicación
+ * Muestra las ventajas en forma de tarjetas (cards).
+ * Cada tarjeta se hace visible mediante una animación cuando entra en el viewport al hacer scroll.
+ * @author HabitaMe
+ * @version 1.0
  */
 @Component({
   selector: 'app-ventajas',

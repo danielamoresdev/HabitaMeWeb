@@ -1,17 +1,25 @@
+<!-- Barra de navegación principal de HabitaMe -->
 <nav *ngIf="!hideNavbar" class="navbar" [class.scrolled]="isScrolled">
+
+  <!-- Logo que redirige al home -->
   <a routerLink="/" class="logo">HabitaMe</a>
 
+  <!-- Botón para desplegar menú en dispositivos móviles -->
   <button class="menu-btn" (click)="toggleMenu()" [class.open]="menuOpen">
     <span></span>
     <span></span>
     <span></span>
   </button>
 
+  <!-- Enlaces de navegación principales -->
   <ul class="nav-links" [class.show]="menuOpen">
+    <!-- Cada enlace hace scroll a la sección correspondiente -->
     <li><a (click)="scrollTo('que-es')">Qué es</a></li>
     <li><a (click)="scrollTo('como-funciona')">Cómo funciona</a></li>
     <li><a (click)="scrollTo('ventajas')">Ventajas</a></li>
     <li><a (click)="scrollTo('contacto')">Contacto</a></li>
+    <!-- Enlace a la página de login -->
     <li><a routerLink="/login" class="btn-login">Login</a></li>
   </ul>
+
 </nav>

@@ -1,24 +1,36 @@
+<!-- Sección de contacto de la página de contacto de HabitaMe -->
 <section class="contacto-page">
   <div class="container">
+
+    <!-- Título principal de la sección -->
     <h1>Contacto</h1>
+
+    <!-- Subtítulo que invita a los usuarios a comunicarse -->
     <p class="subtitle">Escríbenos y nuestro equipo te responderá lo antes posible.</p>
 
+    <!-- Contenedor principal con formulario e información de contacto -->
     <div class="contact-grid">
-      <!-- Formulario -->
+
+      <!-- Formulario de contacto -->
       <form (ngSubmit)="enviarFormulario()">
+        <!-- Campo para el nombre del usuario -->
         <input type="text" placeholder="Nombre" [(ngModel)]="nombre" name="nombre" required />
+        <!-- Campo para el correo electrónico del usuario -->
         <input type="email" placeholder="Correo electrónico" [(ngModel)]="email" name="email" required />
+        <!-- Campo para el mensaje del usuario -->
         <textarea placeholder="Mensaje" [(ngModel)]="mensaje" name="mensaje" rows="6" required></textarea>
+        <!-- Botón para enviar el formulario -->
         <button type="button" (click)="enviarFormulario()">Enviar Mensaje</button>
       </form>
 
-      <!-- Info de contacto -->
+      <!-- Información de contacto directa -->
       <div class="info-contacto">
         <h3>O contáctanos directamente</h3>
         <p><strong>Teléfono:</strong> +34 600 123 456</p>
         <p><strong>Email:</strong> contacto@habitame.com</p>
         <p>Estamos disponibles de lunes a viernes de 9:00 a 18:00</p>
       </div>
+
     </div>
   </div>
 </section>

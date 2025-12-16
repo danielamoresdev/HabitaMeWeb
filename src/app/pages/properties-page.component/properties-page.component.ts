@@ -16,14 +16,18 @@ interface Property {
   image: string;
 }
 
+/**
+ * Componente PropertiesPage de la aplicación
+ * Muestra un listado de propiedades disponibles en forma de tarjetas.
+ * Permite navegar a la página de detalle de cada propiedad al hacer clic.
+ * @author HabitaMe
+ * @version 1.0
+ */
 @Component({
   selector: 'app-properties-page',
   templateUrl: './properties-page.component.html',
   styleUrls: ['./properties-page.component.css'],
-
   /**
-   * IMPORTS NECESARIOS:
-   * - CommonModule → permite usar *ngFor, *ngIf, etc.
    * - CurrencyPipe → permite formatear precios en la plantilla
    */
   imports: [CommonModule, CurrencyPipe]
@@ -112,6 +116,7 @@ export class PropertiesPageComponent {
   /**
    * Inyectamos el router para poder navegar a la página
    * de detalles cuando el usuario pulse en una propiedad.
+   * @param router Router de Angular para navegación
    */
   constructor(private readonly router: Router) {}
 

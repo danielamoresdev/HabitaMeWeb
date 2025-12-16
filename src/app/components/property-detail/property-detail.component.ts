@@ -17,9 +17,12 @@ interface Property {
 }
 
 /**
- * Componente que muestra el detalle de una propiedad seleccionada.
- * Obtiene el ID desde la URL, busca la propiedad correspondiente
- * en un listado local y la muestra al usuario.
+ * Componente PropertyDetail de la aplicación
+ * Muestra el detalle de una propiedad seleccionada según el ID en la URL.
+ * Maneja la visualización de información como título, ubicación, precio
+ * y características de la propiedad.
+ * @author HabitaMe
+ * @version 1.0
  */
 @Component({
   selector: 'app-property-detail',
@@ -112,10 +115,15 @@ export class PropertyDetailComponent implements OnInit {
     }
   ];
 
+  /**
+   * Constructor que inyecta los servicios de ruta activa y router
+   * @param route ActivatedRoute para obtener parámetros de la URL
+   * @param router Router para navegación entre páginas
+   */
   constructor(private readonly route: ActivatedRoute, private readonly router: Router) {}
 
   /**
-   * Obtiene el parámetro "id" de la URL y carga la propiedad correspondiente.
+   * Inicializa el componente cargando la propiedad correspondiente al ID de la URL
    */
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -123,9 +131,11 @@ export class PropertyDetailComponent implements OnInit {
   }
 
   /**
-   * Navega de vuelta a la página de propiedades.
+   * Navega de vuelta a la página de propiedades
    */
   volver() {
     this.router.navigate(['/propiedades']);
   }
 }
+
+export const prerender = false;

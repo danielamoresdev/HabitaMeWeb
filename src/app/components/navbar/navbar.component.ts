@@ -21,7 +21,7 @@ export class NavbarComponent {
 
   /** Indica si el usuario ha hecho scroll para cambiar el estilo del navbar */
   isScrolled = false;
-  hideNavbar: any;
+  hideNavbar = false;
 
   constructor(private readonly router: Router) {
     // Detectar cambios de ruta
