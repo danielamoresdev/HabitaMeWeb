@@ -1,0 +1,44 @@
+<!-- Sección de contacto de la página de contacto de HabitaMe -->
+<section class="contact-page">
+  <div class="container">
+
+    <!-- Título principal de la sección -->
+    <h1>Contacto</h1>
+
+    <!-- Subtítulo que invita a los usuarios a comunicarse -->
+    <p class="subtitle">Escríbenos y nuestro equipo te responderá lo antes posible.</p>
+
+    <!-- Contenedor principal con formulario e información de contacto -->
+    <div class="contact-grid">
+
+      <!-- Formulario de contacto -->
+      <form (ngSubmit)="enviarFormulario()">
+        @if (!cookiesAccepted()) {
+          <div class="cookie-warning" style="background-color: var(--bg-light); color: var(--text-dark); padding: 15px; margin-bottom: 20px; border-radius: 8px; border-left: 5px solid var(--primary-color);">
+            <p style="margin: 0 0 10px 0; font-size: 0.95rem;">Para utilizar nuestro formulario de contacto, por favor autoriza el uso de cookies técnicas. Son necesarias para enviar tu petición de manera segura.</p>
+            <button type="button" (click)="gestionarCookies()" style="background: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.9rem; transition: background 0.3s;" onmouseover="this.style.background='rgba(30,144,255,0.1)'" onmouseout="this.style.background='transparent'">
+              Cambiar mis preferencias
+            </button>
+          </div>
+        }
+        <!-- Campo para el nombre del usuario -->
+        <input type="text" placeholder="Nombre" [(ngModel)]="nombre" name="nombre" required [disabled]="!cookiesAccepted()" />
+        <!-- Campo para el correo electrónico del usuario -->
+        <input type="email" placeholder="Correo electrónico" [(ngModel)]="email" name="email" required [disabled]="!cookiesAccepted()" />
+        <!-- Campo para el mensaje del usuario -->
+        <textarea placeholder="Mensaje" [(ngModel)]="mensaje" name="mensaje" rows="6" required [disabled]="!cookiesAccepted()"></textarea>
+        <!-- Botón para enviar el formulario -->
+        <button type="button" (click)="enviarFormulario()" [disabled]="!cookiesAccepted()" [style.opacity]="!cookiesAccepted() ? '0.5' : '1'" [style.cursor]="!cookiesAccepted() ? 'not-allowed' : 'pointer'">Enviar Mensaje</button>
+      </form>
+
+      <!-- Información de contacto directa -->
+      <div class="info-contacto">
+        <h3>O contáctanos directamente</h3>
+        <p><strong>Teléfono:</strong> +34 600 123 456</p>
+        <p><strong>Email:</strong> contacto@habitame.com</p>
+        <p>Estamos disponibles de lunes a viernes de 9:00 a 18:00</p>
+      </div>
+
+    </div>
+  </div>
+</section>

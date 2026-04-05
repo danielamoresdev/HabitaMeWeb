@@ -1,10 +1,54 @@
+:root {
+  /* Paleta Oficial HabitaMe */
+  --azul-principal: #1E90FF;
+  --azul-secundario: #5DADE2;
+  --gris-oscuro: #333333;
+  --gris-claro: #F2F2F2;
+  --verde-acento: #28A745;
+  --naranja-acento: #FF8C42;
+  --blanco: #FFFFFF;
+
+  /* Aliases de compatibilidad */
+  --primary-color: var(--azul-principal);
+  --primary-hover: var(--azul-secundario);
+  --text-dark: var(--gris-oscuro);
+  --text-light: #555555;
+  --text-muted: #888888;
+  --bg-white: var(--blanco);
+
+  /* Sombras y bordes minimalistas premium */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.035);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --border-card: 1px solid rgba(0, 0, 0, 0.04);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', 'Times New Roman', Times, serif;
 }
 
-html, body {
+html {
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+body {
   width: 100%;
+  min-height: 100vh;
+  color: var(--text-dark);
+  background: var(--bg-white);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Base de ritmos verticales */
+.section {
+  padding: 100px 20px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 20px;
+  }
 }

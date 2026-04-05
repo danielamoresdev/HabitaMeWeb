@@ -1,0 +1,47 @@
+<!-- Sección de ventajas de usar HabitaMe -->
+<section class="ventajas" id="ventajas">
+  <div class="container">
+
+    <!-- Título principal de la sección -->
+    <h2>Ventajas de usar HabitaMe</h2>
+
+    <!-- Subtítulo que invita a conocer los beneficios -->
+    <p class="subtitle">Descubre por qué somos la mejor opción para encontrar tu habitación ideal.</p>
+
+    <!-- Contenedor de tarjetas con las ventajas -->
+    <div class="cards">
+
+      <!-- Tarjeta 1: Propiedades verificadas -->
+      <div class="card" [class.visible]="isVisible[0]">
+        <!-- Icono representativo de la ventaja -->
+        <span class="material-icons-round icon">verified</span>
+        <!-- Título de la ventaja -->
+        <h3>Propiedades verificadas</h3>
+        <!-- Descripción de la ventaja -->
+        <p>Solo listamos viviendas reales y seguras, para que siempre tengas confianza.</p>
+      </div>
+
+      <!-- Tarjeta 2: Proceso rápido -->
+      <div class="card" [class.visible]="isVisible[1]">
+        <span class="material-icons-round icon">bolt</span>
+        <h3>Proceso rápido</h3>
+        <p>Encuentra, contacta y reserva en minutos, sin trámites complicados.</p>
+      </div>
+
+      <!-- Tarjeta 3: Filtros precisos -->
+      <div class="card" [class.visible]="isVisible[2]">
+        <span class="material-icons-round icon">location_on</span>
+        <h3>Filtros precisos</h3>
+        <p>Localización, precio, características… todo filtrado a tu medida.</p>
+      </div>
+
+      <!-- Tarjeta 4: Soporte profesional -->
+      <div class="card" [class.visible]="isVisible[3]">
+        <span class="material-icons-round icon">support_agent</span>
+        <h3>Soporte profesional</h3>
+        <p>Nuestro equipo está disponible para ayudarte en cada paso del proceso.</p>
+      </div>
+
+    </div>
+  </div>
+</section>

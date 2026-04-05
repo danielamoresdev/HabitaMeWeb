@@ -1,0 +1,16 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Permite que el componente enrutado (Landing, Contacto, Privacidad) expanda su altura al 100% del padre */
+::ng-deep .main-content > * {
+  flex-grow: 1;
+}

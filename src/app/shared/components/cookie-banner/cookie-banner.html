@@ -1,0 +1,11 @@
+@if (cookieConsentService.status() === 'pending') {
+  <div class="cookie-banner">
+    <div class="cookie-content">
+      <p>Utilizamos cookies esenciales para el funcionamiento de formularios y opcionales para analíticas. ¿Aceptas nuestra <a routerLink="/cookies">política de cookies</a>?</p>
+      <div class="cookie-actions">
+        <button class="btn-reject" (click)="reject()">Rechazar</button>
+        <button class="btn-accept" (click)="accept()">Aceptar Todas</button>
+      </div>
+    </div>
+  </div>
+}

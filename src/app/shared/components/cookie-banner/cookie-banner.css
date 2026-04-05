@@ -1,0 +1,88 @@
+.cookie-banner {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  color: #333;
+  padding: 24px 30px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translate(-50%, 50px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.cookie-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.cookie-content p {
+  margin: 0;
+  font-size: 0.95rem;
+  flex: 1 1 500px;
+  line-height: 1.5;
+}
+
+.cookie-content a {
+  color: var(--primary-color, #1E90FF);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cookie-content a:hover {
+  text-decoration: underline;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.btn-reject {
+  background-color: #f1f3f5;
+  color: #555;
+}
+
+.btn-reject:hover {
+  background-color: #e9ecef;
+  color: #333;
+}
+
+.btn-accept {
+  background-color: var(--primary-color, #1E90FF);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(30, 144, 255, 0.3);
+}
+
+.btn-accept:hover {
+  background-color: var(--primary-hover, #0073e6);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 144, 255, 0.4);
+}

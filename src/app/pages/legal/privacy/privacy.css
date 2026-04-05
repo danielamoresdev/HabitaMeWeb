@@ -1,0 +1,61 @@
+.legal-wrapper {
+  background-color: var(--bg-light);
+  min-height: 80vh;
+  padding: 120px 20px 60px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.legal-container.card-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  max-width: 900px;
+  width: 100%;
+  padding: 50px;
+  color: var(--text-dark);
+}
+
+.legal-container h1 {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.update-date {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 40px;
+}
+
+.legal-content h3 {
+  font-size: 1.3rem;
+  color: var(--secondary-color);
+  margin-top: 30px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid rgba(0,0,0,0.05);
+  padding-bottom: 10px;
+}
+
+.legal-content p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+}
+
+/* Reducción en móviles */
+@media (max-width: 768px) {
+  .legal-container.card-glass {
+    padding: 30px 20px;
+  }
+  .legal-container h1 {
+    font-size: 2rem;
+  }
+}

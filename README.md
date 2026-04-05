@@ -1,94 +1,112 @@
-# HabitaMe
+# HabitaMe Landing Page
 
-**HabitaMe** es una plataforma web diseñada para facilitar la búsqueda de habitaciones en alquiler de forma segura, rápida y confiable. Permite a los usuarios encontrar habitaciones verificadas, contactarse con los propietarios y gestionar reservas de manera online.
-
----
-
-## 📝 Descripción del Proyecto
-
-HabitaMe ofrece una experiencia clara y moderna para inquilinos y propietarios:
-
-- Visualiza habitaciones disponibles con fotos, ubicación, precio y características.
-- Filtra propiedades por ubicación, precio y otras características.
-- Gestiona reservas y contactos de forma sencilla.
-- Accede a información confiable y actualizada de cada propiedad.
-
-El proyecto está desarrollado con Angular, utilizando componentes para cada sección y páginas independientes como inicio, propiedades y contacto.
+Landing page oficial de **HabitaMe**, la plataforma que facilita la búsqueda segura de habitaciones en alquiler. Esta web presenta la propuesta de valor de la marca, guía al usuario a través de las secciones clave y abre el canal de contacto con el equipo.
 
 ---
 
-## 🚀 Tecnologías
+## 📝 Secciones de la Landing
 
-- **Frontend:** Angular 20+, TypeScript, HTML, SCSS.
-- **Gestión de rutas:** Angular Router.
-- **Binding y Formularios:** Two-way binding con `[(ngModel)]` y formularios reactivos.
-- **Estilos:** CSS modularizado por componentes.
-- **Gestión de estados locales:** Variables en componentes.
-- **Icons:** Material Icons y Font Awesome.
+- **Hero**: Propuesta de valor principal con CTA directo.
+- **Qué es HabitaMe**: Presentación de la plataforma y su misión.
+- **Cómo Funciona**: Proceso en 3 pasos con animaciones al hacer scroll.
+- **Ventajas**: Cards animadas con los diferenciadores clave.
+- **Contacto**: Formulario de contacto integrado.
+- **Legal**: Páginas de Privacidad, Términos y Política de Cookies (RGPD).
 
 ---
 
-## 📂 Estructura del Proyecto
+## 🚀 Stack Tecnológico
+
+| Capa | Tecnología |
+|---|---|
+| Framework | Angular 20.3+ |
+| Lenguaje | TypeScript 5.9+ (modo estricto) |
+| Detección de cambios | **Zoneless** + `provideZonelessChangeDetection()` |
+| Estado reactivo | **Angular Signals** (`signal()`, `computed()`) |
+| Renderizado | SSR + **Client Hydration** (`withEventReplay()`) |
+| Estilos | Vanilla CSS con variables globales en `styles.css` |
+| Iconografía | SVGs inline (sin dependencias externas) |
+| Testing | Karma + Jasmine (14/14 tests ✅) |
+| Formateo | Prettier preconfigurado |
+
+---
+
+## 📂 Estructura de Carpetas
+
 ```
-habitame/
-│
-├─ src/
-│ ├─ app/
-│ │ ├─ components/
-│ │ │ ├─ hero/
-│ │ │ ├─ about/
-│ │ │ ├─ como-funciona/
-│ │ │ ├─ ventajas/
-│ │ │ ├─ contacto/
-│ │ │ ├─ properties/
-│ │ │ └─ auth/
-│ │ ├─ pages/
-│ │ │ ├─ home/
-│ │ │ ├─ properties/
-│ │ │ └─ contacto/
-│ │ ├─ app.component.ts
-│ │ ├─ app.component.html
-│ │ └─ app.module.ts
-│ └─ assets/
-│ ├─ images/
-│ └─ styles/
-└─ README.md
+HabitaMeWeb/
+├── src/
+│   ├── app/
+│   │   ├── core/
+│   │   │   └── services/       # Servicios globales (ToastService, CookieConsentService, ContactService)
+│   │   ├── layout/
+│   │   │   ├── navbar/         # Barra de navegación con scroll listener y menú móvil
+│   │   │   └── footer/         # Footer con links y redes sociales (SVG inline)
+│   │   ├── pages/
+│   │   │   ├── home/           # Página principal
+│   │   │   ├── contact/        # Página de contacto (/contacto)
+│   │   │   ├── legal/          # Páginas legales (/privacidad, /terminos, /cookies)
+│   │   │   └── not-found/      # Página 404
+│   │   ├── sections/
+│   │   │   ├── hero/           # Sección Hero con CTA principal
+│   │   │   ├── about/          # Sección "Qué es HabitaMe"
+│   │   │   ├── how-it-works/   # Sección "Cómo Funciona" (animada por scroll)
+│   │   │   ├── advantages/     # Sección "Ventajas" (animada por scroll)
+│   │   │   └── contact/        # Sección de contacto embebida en Home
+│   │   └── shared/
+│   │       └── components/
+│   │           ├── toast/          # Sistema de notificaciones Toast
+│   │           └── cookie-banner/  # Banner de consentimiento de cookies (RGPD)
+│   ├── styles.css              # Variables de diseño globales y tokens CSS
+│   └── index.html              # Punto de entrada HTML
+├── habitame_style_guide.md     # Guía de estilo y arquitectura
+└── angular.json
 ```
 
 ---
 
-## ⚡ Instalación y Ejecución
-
-1. **Clonar el repositorio**
+## ⚡ Comandos de Desarrollo
 
 ```bash
-git clone https://github.com/danielamoresdev/habitameweb.git
-cd habitame
-
-    Instalar dependencias
-
+# Instalar dependencias
 npm install
 
-    Ejecutar la aplicación
-
+# Servidor de desarrollo (http://localhost:4200)
 ng serve
 
-La aplicación estará disponible en http://localhost:4200
+# Ejecutar pruebas unitarias
+npm run test
+
+# Formatear código con Prettier
+npm run format
+
+# Build de producción (SSR)
+npm run build
 ```
 
-.
-🖥️ Uso del Proyecto
+---
 
-    Página principal: Muestra secciones como Hero, Qué es HabitaMe, Cómo funciona, Ventajas y Contacto.
+## 🛣️ Rutas Disponibles
 
-    Propiedades: Página con listado de habitaciones en alquiler, filtrado y botón de ver detalles.
+| Ruta | Componente | Descripción |
+|---|---|---|
+| `/` | `HomePageComponent` | Landing page principal |
+| `/contacto` | `ContactPageComponent` | Formulario de contacto |
+| `/privacidad` | `PrivacyComponent` | Política de privacidad |
+| `/terminos` | `TermsComponent` | Términos y condiciones |
+| `/cookies` | `CookiesComponent` | Política de cookies |
+| `/**` | `NotFoundComponent` | Error 404 |
 
-    Detalle de propiedad: Muestra información detallada de cada habitación con imágenes y datos.
+---
 
-    Autenticación: Login y registro de usuarios con formularios dinámicos.
+## 🏗️ Arquitectura Clave
 
-    Contacto: Formulario para enviar mensajes al equipo de soporte.
+- **Standalone Components**: Sin NgModules. Cada componente se importa únicamente donde se necesita.
+- **Signals**: Estado local gestionado con `signal()` en los servicios de Toast y Cookie Consent.
+- **Zoneless**: Eliminación de Zone.js para una ejecución más predecible y eficiente.
+- **SSR + Hydration**: Renderizado en servidor habilitado con reanudación de eventos en cliente.
 
-📌 Autor
+---
 
-HabitaMe – Plataforma de alquiler de habitaciones confiable.
+## 📌 Autor
+**Daniel Amores Jiménez** — [danielamoresdev](https://github.com/danielamoresdev)
